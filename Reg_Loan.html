@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقديم طلب قرض - بنك التمويل الصغير</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+       <nav>
+    <ul>
+        <li><a href="home.html">الرئيسية</a></li>
+        <li><a href="aboutus.html">من نحن</a></li>
+        <li><a href="products.html">المنتجات والخدمات</a></li>
+        <li><a href="Reg_Loan.html">تقديم طلب قرض</a></li>
+        <li><a href="loan_requests.html">إدارة الطلبات</a></li> <!-- الرابط الجديد -->
+    </ul>
+</nav>
+    </header>
+
+    <main>
+        <h1>تقديم طلب قرض</h1>
+        
+        <form id="loanForm" onsubmit="validateLoanForm(event)">
+            <div class="form-group">
+                <label for="fullName">الاسم الكامل *</label>
+                <input type="text" id="fullName" name="fullName" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="nationalId">الرقم الوطني (14 رقم) *</label>
+                <input type="text" id="nationalId" name="nationalId" maxlength="14" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="birthDate">تاريخ الميلاد (dd-mm-yyyy) *</label>
+                <input type="text" id="birthDate" name="birthDate" placeholder="dd-mm-yyyy" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="mobile">رقم الموبايل *</label>
+                <input type="text" id="mobile" name="mobile" required>
+                <small>يجب أن يطابق أرقام شبكتي Syriatel أو MTN</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">الإيميل *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="loanAmount">قيمة القرض المطلوبة (مليون ل.س) *</label>
+                <select id="loanAmount" name="loanAmount" required>
+                    <option value="">اختر قيمة القرض</option>
+                    <option value="1">1 مليون</option>
+                    <option value="2">2 مليون</option>
+                    <option value="3">3 مليون</option>
+                    <option value="4">4 مليون</option>
+                    <option value="5">5 مليون</option>
+                    <option value="6">6 مليون</option>
+                    <option value="7">7 مليون</option>
+                    <option value="8">8 مليون</option>
+                    <option value="9">9 مليون</option>
+                    <option value="10">10 مليون</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="loanType">نوع القرض *</label>
+                <select id="loanType" name="loanType" required>
+                    <option value="">اختر نوع القرض</option>
+                    <option value="savings">حساب التوفير</option>
+                    <option value="educational">القرض التعليمي</option>
+                    <option value="housing">القرض السكني</option>
+                    <option value="commercial">القرض التجاري</option>
+                    <option value="agricultural">القرض الزراعي</option>
+                    <option value="transport">قرض النقل</option>
+                    <option value="workshops">قرض الورشات</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="loanYears">عدد سنوات القرض *</label>
+                <select id="loanYears" name="loanYears" required>
+                    <option value="">اختر عدد السنوات</option>
+                    <option value="3">3 سنوات</option>
+                    <option value="5">5 سنوات</option>
+                    <option value="10">10 سنوات</option>
+                    <option value="15">15 سنوات</option>
+                    <option value="20">20 سنوات</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="paymentMethod">طريقة تسديد الدفعات *</label>
+                <select id="paymentMethod" name="paymentMethod" required>
+                    <option value="">اختر طريقة التسديد</option>
+                    <option value="شهرية">شهرية</option>
+                    <option value="ربعية">ربعية</option>
+                    <option value="سنوية">سنوية</option>
+                </select>
+            </div>
+            
+            <div class="captcha-container">
+                <label>رمز التحقق *</label>
+                <div class="captcha-code" id="captchaCode"></div>
+                <input type="text" id="captchaInput" placeholder="أدخل الرمز الظاهر أعلاه" required>
+                <button type="button" onclick="displayCaptcha()">تحديث الرمز</button>
+            </div>
+            
+            <button type="submit">تقديم الطلب</button>
+        </form>
+    </main>
+
+    <footer>
+        <p> بنك التمويل الصغير. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script src="myFunctions.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نتيجة الطلب - بنك التمويل الصغير</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+     <nav>
+    <ul>
+        <li><a href="home.html">الرئيسية</a></li>
+        <li><a href="aboutus.html">من نحن</a></li>
+        <li><a href="products.html">المنتجات والخدمات</a></li>
+        <li><a href="Reg_Loan.html">تقديم طلب قرض</a></li>
+        <li><a href="loan_requests.html">إدارة الطلبات</a></li> <!-- الرابط الجديد -->
+    </ul>
+</nav>
+    </header>
+
+    <main>
+        <h1>نتيجة طلب القرض</h1>
+        
+        <div id="resultDetails">
+            <!-- سيتم ملؤه بواسطة الجافاسكريبت -->
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button onclick="window.print()">طباعة النتيجة</button>
+            <button onclick="window.location.href='Reg_Loan.html'">طلب جديد</button>
+        </div>
+    </main>
+
+    <footer>
+        <p> بنك التمويل الصغير. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script src="myFunctions.js"></script>
+</body>
+</html>

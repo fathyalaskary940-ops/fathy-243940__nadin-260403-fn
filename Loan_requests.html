@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة طلبات القروض - بنك التمويل الصغير</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+   <nav>
+    <ul>
+        <li><a href="home.html">الرئيسية</a></li>
+        <li><a href="aboutus.html">من نحن</a></li>
+        <li><a href="products.html">المنتجات والخدمات</a></li>
+        <li><a href="Reg_Loan.html">تقديم طلب قرض</a></li>
+        <li><a href="loan_requests.html">إدارة الطلبات</a></li> <!-- الرابط الجديد -->
+    </ul>
+</nav>
+    </header>
+
+    <main>
+        <h1>إدارة طلبات القروض</h1>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="statusFilter">تصفية حسب الحالة:</label>
+                <select id="statusFilter" onchange="filterRequests()">
+                    <option value="all">جميع الطلبات</option>
+                    <option value="pending">قيد المراجعة</option>
+                    <option value="approved">مقبولة</option>
+                    <option value="rejected">مرفوضة</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="typeFilter">تصفية حسب النوع:</label>
+                <select id="typeFilter" onchange="filterRequests()">
+                    <option value="all">جميع الأنواع</option>
+                    <option value="savings">حساب التوفير</option>
+                    <option value="educational">قرض تعليمي</option>
+                    <option value="housing">قرض سكني</option>
+                    <option value="commercial">قرض تجاري</option>
+                    <option value="agricultural">قرض زراعي</option>
+                </select>
+            </div>
+            
+            <button onclick="clearFilters()">إعادة التعيين</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>إجمالي الطلبات</h3>
+                <span id="totalRequests">0</span>
+            </div>
+            <div class="stat-card pending">
+                <h3>قيد المراجعة</h3>
+                <span id="pendingRequests">0</span>
+            </div>
+            <div class="stat-card approved">
+                <h3>مقبولة</h3>
+                <span id="approvedRequests">0</span>
+            </div>
+            <div class="stat-card rejected">
+                <h3>مرفوضة</h3>
+                <span id="rejectedRequests">0</span>
+            </div>
+        </div>
+
+        <div class="requests-table-container">
+            <table id="requestsTable">
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>اسم مقدم الطلب</th>
+                        <th>نوع القرض</th>
+                        <th>قيمة القرض</th>
+                        <th>تاريخ التقديم</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="requestsTableBody">
+        
+
+        <!-- نموذج عرض التفاصيل -->
+        <div id="requestDetailsModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>تفاصيل الطلب</h2>
+                <div id="requestDetailsContent">
+                    <!-- سيتم ملؤه بواسطة الجافاسكريبت -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>  بنك التمويل الصغير. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script src="myFunctions.js"></script>
+</body>
+</html>
